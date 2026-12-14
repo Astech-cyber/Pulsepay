@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulsePay — Instant Global Payment Links for Freelancers</title>
+  <meta name="description" content="Accept international card and bank payments in 30 seconds. Flat 1.5% fee, zero monthly costs, and payouts in under 10 minutes. Start free today.">
+  <link rel="canonical" href="https://www.pulsepay.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.pulsepay.io/">
+  <meta property="og:title" content="PulsePay — Instant Global Payment Links for Freelancers">
+  <meta property="og:description" content="Accept international card and bank payments in 30 seconds. Flat 1.5% fee, zero monthly costs, and payouts in under 10 minutes. Start free today.">
+  <meta property="og:site_name" content="pulsepay">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@pulsepay">
+  <meta name="twitter:title" content="PulsePay — Instant Global Payment Links for Freelancers">
+  <meta name="twitter:description" content="Accept international card and bank payments in 30 seconds. Flat 1.5% fee, zero monthly costs, and payouts in under 10 minutes. Start free today.">
+
+  <meta name="theme-color" content="#090B10">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%232563EB'/%3E%3C/svg%3E">
+
+  <!-- JetBrains Mono fallback via Google Fonts (non-blocking) + self-hosted fonts in CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How fast do payouts land in my account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Card, Apple Pay, and USDC stablecoin payments clear and settle in under 10 minutes—typically around 4 minutes to your linked payout rail. Local bank transfers (ACH and SEPA) settle within 1 business day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do my clients need a PulsePay account to pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Clients open your payment link in any browser and complete payment in two taps using Visa, Mastercard, Apple Pay, ACH, SEPA, or USDC—with zero signup or app download required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are foreign exchange rates calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PulsePay locks the live mid-market exchange rate upfront before your client hits pay, with 0% FX markup. You and your client see the exact conversion rate and net payout amount in advance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does PulsePay handle disputes and chargeback protection?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every card transaction runs through 3D Secure 2 verification and automated fraud screening before settlement. If a client opens a dispute, PulsePay holds only the disputed amount while compiling your timestamped payment link audit trail, delivery evidence, and client authorization logs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are invoices and tax exports included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every paid link automatically generates a compliant PDF invoice for your client and adds an itemized entry to your one-click CSV ledger ready for tax season."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="wordmark" aria-label="pulsepay home">pulsepay</a>
+
+      <nav class="nav-pill" aria-label="Primary navigation">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-nav" data-open-builder data-plan="starter">Create Free Link</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<820px) -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#pricing" class="mobile-nav-link">Pricing</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO (Obsidian Black) -->
+    <section class="hero-section section-dark" aria-labelledby="hero-title">
+      <div class="container hero-container">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="mono-label">ZERO MONTHLY FEES · 135+ CURRENCIES</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">Get paid. In minutes. Not weeks.</h1>
+
+          <p class="hero-subtitle">Instant payment links for freelancers billing clients abroad.</p>
+
+          <p class="hero-body">
+            Create a branded payment link in 30 seconds. Card and USDC payments clear in under 10 minutes, and local bank transfers settle in 1 business day—all for a transparent 1.5% flat fee.
+          </p>
+        </div>
+
+        <!-- Hero Interactive Mini Calculator + Email Capture Box -->
+        <div class="hero-action-card" id="hero-calculator-box">
+          <div class="hero-calc-row">
+            <div class="hero-calc-copy">
+              <p class="mono-label text-steel">ENTER YOUR INVOICE. SEE WHAT A WIRE COSTS YOU.</p>
+              <p class="hero-calc-result" id="hero-calc-output" aria-live="polite">
+                You keep <strong class="text-steel mono-inline" id="hero-savings-amount">$110.00 more</strong> on a <span id="hero-invoice-display">$3,000</span> invoice.
+              </p>
+            </div>
+            <div class="hero-amount-wrap">
+              <label for="hero-invoice-input" class="sr-only">Invoice amount in USD</label>
+              <span class="currency-prefix" aria-hidden="true">$</span>
+              <input
+                type="number"
+                id="hero-invoice-input"
+                class="hero-amount-input"
+                value="3000"
+                min="100"
+                max="50000"
+                step="50"
+                inputmode="numeric"
+                aria-describedby="hero-calc-output"
+              >
+            </div>
+          </div>
+
+          <form class="hero-cta-row" id="hero-signup-form" novalidate>
+            <div class="hero-email-wrap">
+              <label for="hero-email-input" class="sr-only">Work or studio email (optional)</label>
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <input
+                type="email"
+                id="hero-email-input"
+                class="hero-email-input"
+                placeholder="you@studio.com"
+                autocomplete="email"
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-hero-cta">Create Free Link</button>
+
+            <button type="button" class="pci-badge-btn" data-open-legal="security" aria-label="View PCI-DSS Level 1 security details">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>PCI-DSS Level 1</span>
+            </button>
+          </form>
+
+          <div class="hero-support-row">
+            <span class="mono-note text-alabaster">30 seconds. No card. No code.</span>
+            <span class="mono-note text-mist">
+              No monthly fees. 1.5% only when you get paid. ·
+              <a href="#how-it-works" class="inline-cobalt-link">See How It Works</a>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Live Interactive Invoice Card (#PP-2048) -->
+        <div class="hero-invoice-card" id="hero-invoice-card" data-state="settled" aria-live="polite">
+          <div class="invoice-col invoice-col-client">
+            <div class="invoice-top-meta">
+              <span class="mono-micro text-steel">INVOICE<br>#PP-2048</span>
+              <span class="status-pill" id="hero-status-pill">
+                <svg class="status-icon" id="hero-status-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span id="hero-status-text">SETTLED IN 4M 12S</span>
+              </span>
+            </div>
+            <div class="invoice-client-name">Northbridge Studio · London</div>
+            <div class="invoice-link-actions">
+              <button type="button" class="invoice-url-btn" id="open-northbridge-checkout" title="Preview live zero-signup client checkout">
+                pay.pulsepay.io/northbridge
+              </button>
+              <span class="invoice-preview-hint mono-micro">Click link to test 2-tap checkout</span>
+            </div>
+          </div>
+
+          <div class="invoice-divider" aria-hidden="true"></div>
+
+          <div class="invoice-col invoice-col-amount">
+            <span class="mono-micro text-mist">NET SETTLEMENT AMOUNT</span>
+            <div class="invoice-amount" id="hero-card-amount">$2,400.00</div>
+            <div class="invoice-fee-line">
+              <span class="mono-micro text-steel" id="hero-card-fee-tag">1.5% FLAT FEE</span>
+              <span class="mono-micro text-mist" id="hero-card-elapsed">· 4m 12s</span>
+            </div>
+          </div>
+
+          <div class="invoice-col invoice-col-rails">
+            <div class="rails-subcard">
+              <div class="rail-group">
+                <span class="mono-micro text-mist">CLIENT PAID VIA</span>
+                <span class="rail-value" id="hero-card-paid-via">Apple Pay · GBP → USD</span>
+              </div>
+              <div class="rail-group">
+                <span class="mono-micro text-mist">PAYOUT RAIL</span>
+                <span class="rail-value" id="hero-card-payout-rail">Local Bank / USDC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="invoice-col invoice-col-replay">
+            <button type="button" class="replay-btn" id="hero-replay-btn" aria-label="Replay live invoice settlement sequence">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>REPLAY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MARQUEE STRIP (Signal Blue) -->
+    <section class="marquee-section" aria-label="Key PulsePay benefits">
+      <div class="marquee-viewport" id="marquee-viewport">
+        <div class="marquee-track">
+          <span class="marquee-span">1.5% FLAT FEE &nbsp;·&nbsp; ZERO MONTHLY COST &nbsp;·&nbsp; INSTANT LOCAL &amp; USDC PAYOUTS &nbsp;·&nbsp; NO CLIENT SIGNUP REQUIRED &nbsp;·&nbsp; 135+ CURRENCIES &nbsp;·&nbsp;</span>
+          <span class="marquee-span" aria-hidden="true">1.5% FLAT FEE &nbsp;·&nbsp; ZERO MONTHLY COST &nbsp;·&nbsp; INSTANT LOCAL &amp; USDC PAYOUTS &nbsp;·&nbsp; NO CLIENT SIGNUP REQUIRED &nbsp;·&nbsp; 135+ CURRENCIES &nbsp;·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ABOUT / STATS & FREELANCER VOICES (Crisp Alabaster) -->
+    <section class="about-section section-light" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-header">
+          <p class="mono-label text-cobalt">WHY PULSEPAY EXISTS</p>
+          <h2 id="about-title" class="section-title">More than an invoice. Instant settlement.</h2>
+          <p class="section-lead">
+            PulsePay was built to fix a broken default — independent workers losing up to 8% of every international invoice to wire delays, bank intermediaries, and bloated FX spreads. Send one link, let your client pay how they prefer, and keep what you earned.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-number">14,000+</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-meta">Active creators &amp; studios · Platform ledger, Dec 2026</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-number">$180M+</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <path d="M6 12h.01M18 12h.01"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-meta">Processed globally · Audited volume, Dec 2026</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-number">4.9 / 5</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4l-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="stat-meta">User rating · 1,840 verified reviews, Dec 2026</p>
+          </article>
+        </div>
+
+        <div class="voices-block">
+          <div class="voices-header">
+            <div>
+              <p class="mono-label text-cobalt">FREELANCER VOICES</p>
+              <h3 class="voices-title">Trusted by independent earners worldwide</h3>
+            </div>
+            <p class="mono-note text-muted-dark">Layout sample quotes — replace with verified customer quotes before launch</p>
+          </div>
+
+          <div class="voices-grid">
+            <article class="voice-card">
+              <blockquote class="voice-quote">
+                "I sent the link from WhatsApp and the money was in my account in 6 minutes. My client in Berlin didn’t create an account."
+              </blockquote>
+              <footer class="voice-footer">
+                <div class="voice-author">Placeholder: Amara O.</div>
+                <div class="mono-micro text-cobalt">Brand designer · Lagos</div>
+              </footer>
+            </article>
+
+            <article class="voice-card">
+              <blockquote class="voice-quote">
+                "I used to lose about $90 on every wire. Now I see the exact take-home amount before I send the invoice."
+              </blockquote>
+              <footer class="voice-footer">
+                <div class="voice-author">Placeholder: Daniel R.</div>
+                <div class="mono-micro text-cobalt">Freelance developer · Lisbon</div>
+              </footer>
+            </article>
+
+            <article class="voice-card">
+              <blockquote class="voice-quote">
+                "The reminders go out on their own. I haven’t chased a late payment in three months."
+              </blockquote>
+              <footer class="voice-footer">
+                <div class="voice-author">Placeholder: Studio Kappa</div>
+                <div class="mono-micro text-cobalt">4-person design studio · Toronto</div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CORE FEATURES (Obsidian Black) -->
+    <section class="features-section section-dark" id="features" aria-labelledby="features-title">
+      <div class="container features-layout">
+        <div class="features-intro">
+          <p class="mono-label text-steel">CORE PAYMENT RAILS</p>
+          <h2 id="features-title" class="section-title">Built to close the invoice loop.</h2>
+          <p class="features-subcopy">
+            Click any card to reveal the underlying workflow, live FX lock preview, reminder cadence, or downloadable tax ledger.
+          </p>
+          <button type="button" class="btn btn-primary btn-features-cta" data-open-builder data-plan="starter">
+            Try 30-Second Link Builder
+          </button>
+        </div>
+
+        <div class="features-stack">
+          <!-- Feature 1 -->
+          <article class="feature-card is-open" data-feature="links">
+            <button type="button" class="feature-trigger" aria-expanded="true" aria-controls="feature-panel-links">
+              <div class="feature-trigger-text">
+                <span class="mono-label text-steel">30S SETUP · $0 COST</span>
+                <h3 class="feature-title">One-Click Payment Links</h3>
+                <p class="feature-desc">Drop a link into WhatsApp, email, or Notion—no website required.</p>
+              </div>
+              <span class="feature-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="feature-drawer" id="feature-panel-links">
+              <div class="feature-drawer-inner">
+                <p class="feature-detail-copy">
+                  Generate a branded checkout URL (<code>pay.pulsepay.io/yourname</code>) in 30 seconds with zero code or website setup. Clients complete payment in two taps on a hosted checkout page without creating an account.
+                </p>
+                <div class="feature-interactive-bar">
+                  <span class="mono-micro text-steel">MOST LOVED · ZERO-SIGNUP CLIENT CHECKOUT</span>
+                  <div class="feature-btn-group">
+                    <button type="button" class="btn-outline-light" data-open-builder data-plan="starter">Create Link Now</button>
+                    <button type="button" class="btn-outline-light" id="feature-preview-checkout">Preview 2-Tap Checkout</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card" data-feature="rails">
+            <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feature-panel-rails">
+              <div class="feature-trigger-text">
+                <span class="mono-label text-steel">135+ CURRENCIES</span>
+                <h3 class="feature-title">Local &amp; Global Rails</h3>
+                <p class="feature-desc">Accept Visa, Mastercard, ACH, SEPA, and stablecoins in one checkout.</p>
+              </div>
+              <span class="feature-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20"></path>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="feature-drawer" id="feature-panel-rails" hidden>
+              <div class="feature-drawer-inner">
+                <p class="feature-detail-copy">
+                  Bill clients in USD, EUR, GBP, or 135+ currencies while receiving payouts straight to your local bank account or USDC wallet. Live mid-market FX lock is shown upfront with 0% FX markup—cards &amp; USDC clear in under 10 minutes, local bank transfers in 1 business day.
+                </p>
+                <div class="fx-preview-strip" aria-live="polite">
+                  <div class="fx-pair-pills" role="group" aria-label="Sample currency pairs">
+                    <button type="button" class="fx-pill is-active" data-fx-pair="GBP_USD">GBP → USD</button>
+                    <button type="button" class="fx-pill" data-fx-pair="EUR_USD">EUR → USD</button>
+                    <button type="button" class="fx-pill" data-fx-pair="USD_NGN">USD → NGN</button>
+                    <button type="button" class="fx-pill" data-fx-pair="USD_USDC">USD → USDC</button>
+                  </div>
+                  <div class="fx-lock-readout mono-micro" id="fx-lock-readout">
+                    1 GBP = 1.2740 USD · 0% FX Markup · Rate locked upfront
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card" data-feature="reminders">
+            <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feature-panel-reminders">
+              <div class="feature-trigger-text">
+                <span class="mono-label text-steel">ZERO CHASING · INCLUDED</span>
+                <h3 class="feature-title">Autopilot Reminders</h3>
+                <p class="feature-desc">Polite automated follow-ups 3 days before and on the due date.</p>
+              </div>
+              <span class="feature-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="feature-drawer" id="feature-panel-reminders" hidden>
+              <div class="feature-drawer-inner">
+                <p class="feature-detail-copy">
+                  Autopilot Smart Reminders send polite nudges 3 days before and on the invoice due date so you never chase payments manually. Toggle a stage below to inspect the automated message your client receives.
+                </p>
+                <div class="reminder-preview-box">
+                  <div class="reminder-tabs" role="group" aria-label="Reminder schedule stages">
+                    <button type="button" class="fx-pill is-active" data-reminder="before">3 Days Before Due</button>
+                    <button type="button" class="fx-pill" data-reminder="due">On Due Date</button>
+                  </div>
+                  <p class="reminder-sample-text" id="reminder-sample-text">
+                    "Hi Northbridge Studio — friendly heads-up that Invoice #PP-2048 ($2,400.00) is due in 3 days. Pay in two taps with card, Apple Pay, or bank transfer: pay.pulsepay.io/northbridge"
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card" data-feature="receipts">
+            <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feature-panel-receipts">
+              <div class="feature-trigger-text">
+                <span class="mono-label text-steel">COMPLIANCE · INCLUDED</span>
+                <h3 class="feature-title">Audit-Ready Receipts</h3>
+                <p class="feature-desc">Instant compliant PDF invoices and itemized CSV tax exports.</p>
+              </div>
+              <span class="feature-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M16 13H8"></path>
+                  <path d="M16 17H8"></path>
+                  <path d="M10 9H8"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="feature-drawer" id="feature-panel-receipts" hidden>
+              <div class="feature-drawer-inner">
+                <p class="feature-detail-copy">
+                  Every paid link generates a compliant PDF invoice with itemized FX rate, fee breakdown, and settlement timestamp, plus one-click CSV ledgers ready for tax season.
+                </p>
+                <div class="feature-interactive-bar">
+                  <span class="mono-micro text-steel">LIVE EXPORTS · #PP-2048 READY</span>
+                  <div class="feature-btn-group">
+                    <button type="button" class="btn-outline-light" id="preview-sample-pdf">Preview PDF Receipt</button>
+                    <button type="button" class="btn-outline-light" id="download-sample-csv">Download CSV Ledger</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOW IT WORKS & LIVE PAYOUT CALCULATOR (Electric Cobalt) -->
+    <section class="calculator-section section-cobalt" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header-cobalt">
+          <p class="mono-label text-white-soft">HOW IT WORKS</p>
+          <h2 id="how-title" class="section-title text-white">Three steps. Zero wire friction.</h2>
+        </div>
+
+        <!-- Interactive Live Payout Calculator -->
+        <div class="calc-shell">
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <p class="mono-label text-steel">LIVE PAYOUT CALCULATOR</p>
+              <h3 class="calc-heading">Compare your take-home pay</h3>
+
+              <div class="calc-amount-header">
+                <label for="calc-amount-input" class="calc-label">Invoice Amount (USD)</label>
+                <div class="calc-amount-box">
+                  <span class="currency-prefix" aria-hidden="true">$</span>
+                  <input
+                    type="number"
+                    id="calc-amount-input"
+                    class="calc-number-input"
+                    value="3000"
+                    min="100"
+                    max="50000"
+                    step="50"
+                    inputmode="numeric"
+                  >
+                </div>
+              </div>
+
+              <div class="slider-wrap">
+                <label for="calc-amount-slider" class="sr-only">Invoice amount slider</label>
+                <input
+                  type="range"
+                  id="calc-amount-slider"
+                  class="calc-slider"
+                  min="100"
+                  max="50000"
+                  step="50"
+                  value="3000"
+                >
+                <div class="slider-ticks mono-micro">
+                  <span>$100</span>
+                  <span>$25,000</span>
+                  <span>$50,000</span>
+                </div>
+              </div>
+
+              <div class="assumptions-grid">
+                <div class="assumption-field">
+                  <label for="wire-fee-input" class="mono-micro text-mist">BANK WIRE FEE ($)</label>
+                  <input
+                    type="number"
+                    id="wire-fee-input"
+                    class="assumption-input"
+                    value="35"
+                    min="0"
+                    max="250"
+                    step="1"
+                    inputmode="decimal"
+                  >
+                </div>
+                <div class="assumption-field">
+                  <label for="wire-fx-input" class="mono-micro text-mist">BANK FX SPREAD (%)</label>
+                  <input
+                    type="number"
+                    id="wire-fx-input"
+                    class="assumption-input"
+                    value="4.0"
+                    min="0"
+                    max="12"
+                    step="0.1"
+                    inputmode="decimal"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="results-pair">
+                <div class="result-box result-box-pulsepay">
+                  <span class="mono-micro text-steel">PULSEPAY (1.5% FLAT)</span>
+                  <div class="result-amount" id="calc-pp-net">$2,955.00</div>
+                  <div class="result-meta" id="calc-pp-meta">$45.00 fee · &lt; 10 min payout</div>
+                </div>
+
+                <div class="result-box result-box-competitor">
+                  <span class="mono-micro text-mist" id="calc-comp-label">BANK WIRE (4.0% + $35)</span>
+                  <div class="result-amount" id="calc-comp-net">$2,845.00</div>
+                  <div class="result-meta" id="calc-comp-meta">$155.00 lost · 3–5 business days</div>
+                </div>
+              </div>
+
+              <div class="savings-banner" id="calc-savings-banner">
+                <div>
+                  <span class="savings-title" id="calc-savings-label">You keep with PulsePay</span>
+                  <span class="savings-equivalent mono-micro" id="calc-savings-eq">≈ 5 months of Figma &amp; Notion</span>
+                </div>
+                <span class="savings-value" id="calc-savings-value">+$110.00 saved</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-divider" aria-hidden="true"></div>
+
+          <!-- Interactive Provider Selector Cards -->
+          <div class="competitor-grid" role="group" aria-label="Compare PulsePay against other payment rails">
+            <button type="button" class="competitor-card is-active" data-provider="wire" aria-pressed="true">
+              <span class="mono-micro text-steel">PULSEPAY VS BANK WIRE</span>
+              <strong class="competitor-rate">1.5% flat · 0% FX</strong>
+              <span class="competitor-speed">&lt; 10 min card &amp; USDC</span>
+            </button>
+
+            <button type="button" class="competitor-card" data-provider="stripe" aria-pressed="false">
+              <span class="mono-micro text-mist">STRIPE INT'L</span>
+              <strong class="competitor-rate">3.9% + $0.30 + 1% FX</strong>
+              <span class="competitor-speed">2–7 business days</span>
+            </button>
+
+            <button type="button" class="competitor-card" data-provider="paypal" aria-pressed="false">
+              <span class="mono-micro text-mist">PAYPAL BUSINESS</span>
+              <strong class="competitor-rate">4.49% + 3–4% FX</strong>
+              <span class="competitor-speed">1–3 business days</span>
+            </button>
+
+            <button type="button" class="competitor-card" data-provider="wise" aria-pressed="false">
+              <span class="mono-micro text-mist">WISE TRANSFER</span>
+              <strong class="competitor-rate">0.4–1.2% · Bank only</strong>
+              <span class="competitor-speed">No card / Apple Pay link</span>
+            </button>
+          </div>
+
+          <p class="calc-source-note mono-micro text-mist" id="calc-source-note">
+            Assumptions: Bank wire defaults to editable inputs above ($35 incoming/intermediary fee + 4.0% FX spread). Stripe Int'l modeled at 2.9% + 1.0% international card + 1.0% FX + $0.30; PayPal Business at 4.49% + 3.5% FX midpoint + $0.49; Wise Business at 0.8% midpoint (bank-to-bank only, no hosted card/Apple Pay checkout). Click any card to compare.
+          </p>
+        </div>
+
+        <!-- Three Steps Cards -->
+        <div class="steps-grid">
+          <button type="button" class="step-card" data-open-builder data-plan="starter">
+            <span class="mono-label text-steel">01 · 30 SECONDS</span>
+            <h3 class="step-title">Create a link in 30s</h3>
+            <p class="step-body">Enter your invoice amount, currency, and due date. No website or code required.</p>
+          </button>
+
+          <button type="button" class="step-card" id="step-preview-checkout">
+            <span class="mono-label text-steel">02 · ZERO SIGNUP</span>
+            <h3 class="step-title">Share anywhere</h3>
+            <p class="step-body">Send in WhatsApp, email, X, or Notion. Clients pay in two taps.</p>
+          </button>
+
+          <button type="button" class="step-card" id="step-replay-settlement">
+            <span class="mono-label text-steel">03 · INSTANT RAIL</span>
+            <h3 class="step-title">Get paid in under 10 minutes</h3>
+            <p class="step-body">Funds settle directly to your local bank account or USDC wallet.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRICING & FAQ (Crisp Alabaster) -->
+    <section class="pricing-faq-section section-light" id="pricing" aria-labelledby="pricing-title">
+      <div class="container pricing-faq-grid">
+        <!-- Pricing Column -->
+        <div class="pricing-column">
+          <p class="mono-label text-cobalt">TRANSPARENT PRICING</p>
+          <h2 id="pricing-title" class="section-title">Simple math. No hidden fees.</h2>
+
+          <!-- Starter Card -->
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-card-top">
+              <span class="mono-label text-cobalt">FOR SOLO EARNERS</span>
+              <span class="badge-cobalt">$0 / MO</span>
+            </div>
+            <h3 class="plan-name">Starter</h3>
+            <div class="plan-price-row">
+              <span class="plan-price">1.5%</span>
+              <span class="plan-price-desc">flat per completed transaction</span>
+            </div>
+            <hr class="plan-divider">
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Unlimited 30-second payment links</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Global cards, Apple Pay, ACH, SEPA &amp; USDC</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Autopilot reminders &amp; PDF/CSV tax exports</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-open-builder data-plan="starter">Create Free Link</button>
+            <div class="plan-trust-footer">
+              <button type="button" class="pci-inline-link" data-open-legal="security">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>PCI-DSS Level 1</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Studio Plan Card -->
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <span class="mono-label text-cobalt">FOR TEAMS</span>
+              <span class="badge-outline">OPTIONAL</span>
+            </div>
+            <h3 class="plan-name">Studio Plan</h3>
+            <p class="plan-trigger-note">When more than one person sends invoices.</p>
+            <div class="plan-price-row">
+              <span class="plan-price">$29</span>
+              <span class="plan-price-desc">per month + 1.5% flat / txn</span>
+            </div>
+            <hr class="plan-divider">
+            <ul class="plan-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Everything in Starter</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Custom checkout domains (pay.yourstudio.com)</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Multi-user team permissions &amp; priority routing</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-obsidian btn-full" data-open-builder data-plan="studio">Start Studio Trial</button>
+          </article>
+        </div>
+
+        <!-- FAQ Column -->
+        <div class="faq-column" id="faq">
+          <p class="mono-label text-cobalt">FAQ</p>
+          <h2 class="section-title faq-heading">Answers in plain English</h2>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-1" id="faq-q-1">
+                <span>How fast do payouts land in my account?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-answer" id="faq-ans-1" role="region" aria-labelledby="faq-q-1" hidden>
+                <p>
+                  Card, Apple Pay, and USDC stablecoin payments clear and settle in under 10 minutes—typically around 4 minutes to your linked payout rail. Local bank transfers (ACH and SEPA) settle within 1 business day.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-q-2">
+                <span>Do my clients need a PulsePay account to pay?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-answer" id="faq-ans-2" role="region" aria-labelledby="faq-q-2" hidden>
+                <p>
+                  No. Clients open your payment link in any mobile or desktop browser and pay in two taps via Visa, Mastercard, Apple Pay, ACH, SEPA, or USDC—with zero signup or password required.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-q-3">
+                <span>How are foreign exchange rates calculated?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-answer" id="faq-ans-3" role="region" aria-labelledby="faq-q-3" hidden>
+                <p>
+                  PulsePay locks the live mid-market exchange rate upfront before your client confirms payment, with 0% FX markup. You both see the exact conversion rate and your net take-home payout before a cent moves.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-q-4">
+                <span>How does PulsePay handle disputes and chargeback protection?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-answer" id="faq-ans-4" role="region" aria-labelledby="faq-q-4" hidden>
+                <p>
+                  Every card payment runs through 3D Secure 2 verification and automated fraud screening before settlement. If a client initiates a chargeback, PulsePay holds only the disputed amount while our team compiles your timestamped payment link audit trail, client authorization logs, and invoice metadata to submit evidence on your behalf. Review the full Dispute Policy in the footer before launch.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5" id="faq-q-5">
+                <span>Are invoices and tax exports included?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-answer" id="faq-ans-5" role="region" aria-labelledby="faq-q-5" hidden>
+                <p>
+                  Yes. Every completed payment link automatically generates a compliant PDF invoice for your client and logs an itemized row in your one-click CSV ledger—including gross amount, FX rate, 1.5% fee, and net settlement—ready for tax season at no extra cost.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FINAL CTA BANNER (Obsidian Black) -->
+    <section class="final-cta-section section-dark" aria-labelledby="final-cta-title">
+      <div class="container final-cta-inner">
+        <p class="mono-label text-steel">GET PAID TODAY</p>
+        <h2 id="final-cta-title" class="final-cta-title">Stop waiting on international wires.</h2>
+        <p class="final-cta-body">
+          Create your free payment link in 30 seconds and get paid on your next project without monthly fees or bank delays.
+        </p>
+        <button type="button" class="btn btn-primary btn-final-cta" data-open-builder data-plan="starter">Create Free Link</button>
+        <p class="final-support-line mono-note">
+          Questions? <a href="mailto:hello@pulsepay.io" class="inline-cobalt-link">hello@pulsepay.io</a>. A person replies.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Jet Ink #05070B) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="wordmark">pulsepay</a>
+        <p class="footer-desc">Instant global payment links &amp; automated invoicing for independent earners.</p>
+        <a href="mailto:hello@pulsepay.io" class="footer-email mono-micro">hello@pulsepay.io</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading mono-label">PRODUCT</h3>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">Fee Calculator</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading mono-label">LEGAL</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-btn-link" data-open-legal="terms">Terms of Service</button></li>
+          <li><button type="button" class="footer-btn-link" data-open-legal="privacy">Privacy Policy</button></li>
+          <li><button type="button" class="footer-btn-link" data-open-legal="dispute">Dispute Policy</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading mono-label">SECURITY &amp; SOCIAL</h3>
+        <button type="button" class="pci-footer-badge" data-open-legal="security">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>PCI-DSS Level 1</span>
+        </button>
+        <div class="footer-social-row">
+          <a href="https://x.com/pulsepay" target="_blank" rel="noopener noreferrer" class="mono-micro text-steel">X (@pulsepay)</a>
+          <span class="mono-micro text-mist">www.pulsepay.io</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MODAL 1: 30-SECOND PAYMENT LINK BUILDER & SIGNUP STUDIO -->
+  <div class="modal-backdrop" id="builder-modal" hidden role="dialog" aria-modal="true" aria-labelledby="builder-modal-title">
+    <div class="modal-dialog modal-builder">
+      <div class="modal-header">
+        <div>
+          <span class="mono-micro text-steel" id="builder-route-badge">app.pulsepay.io/signup</span>
+          <h2 id="builder-modal-title" class="modal-title">Create your 30-second payment link</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close payment link builder">✕</button>
+      </div>
+
+      <div class="modal-body builder-layout">
+        <form id="link-builder-form" class="builder-form">
+          <div class="plan-toggle-row" role="group" aria-label="Select PulsePay plan">
+            <button type="button" class="plan-pill is-active" data-builder-plan="starter">Starter · $0/mo (1.5%)</button>
+            <button type="button" class="plan-pill" data-builder-plan="studio">Studio · $29/mo (Custom Domain)</button>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="builder-email">Your Email</label>
+              <input type="email" id="builder-email" placeholder="you@studio.com" required>
+            </div>
+            <div class="form-field">
+              <label for="builder-studio">Your Name or Studio</label>
+              <input type="text" id="builder-studio" value="Northbridge Studio" required>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="builder-client">Client Name</label>
+              <input type="text" id="builder-client" value="Atelier Berlin" required>
+            </div>
+            <div class="form-field">
+              <label for="builder-slug" id="builder-slug-label">Link Handle (pay.pulsepay.io/...)</label>
+              <input type="text" id="builder-slug" value="atelier-berlin" pattern="[a-z0-9\-]+" required>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-field">
+              <label for="builder-amount">Invoice Amount</label>
+              <input type="number" id="builder-amount" value="2400" min="10" max="100000" step="10" required>
+            </div>
+            <div class="form-field">
+              <label for="builder-currency">Client Currency</label>
+              <select id="builder-currency">
+                <option value="USD">USD ($)</option>
+                <option value="GBP" selected>GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="builder-rail">Payout Rail</label>
+              <select id="builder-rail">
+                <option value="Local Bank (1 business day)">Local Bank</option>
+                <option value="USDC Wallet (< 10 min)" selected>USDC Wallet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="builder-due">Due Date</label>
+              <input type="date" id="builder-due" required>
+            </div>
+            <div class="form-field builder-checkbox-wrap">
+              <label class="checkbox-label">
+                <input type="checkbox" id="builder-reminders" checked>
+                <span>Enable Autopilot Reminders (3d before &amp; due date)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button type="submit" class="btn btn-primary btn-full">Generate Branded Payment Link</button>
+          </div>
+        </form>
+
+        <!-- Live Link Output & Preview -->
+        <aside class="builder-preview" aria-live="polite">
+          <div class="preview-card-box">
+            <span class="mono-micro text-steel" id="preview-status-badge">READY TO GENERATE</span>
+            <div class="preview-url-row">
+              <code class="preview-url" id="preview-generated-url">pay.pulsepay.io/atelier-berlin</code>
+              <button type="button" class="btn-copy" id="copy-generated-url">Copy</button>
+            </div>
+
+            <div class="preview-breakdown">
+              <div class="breakdown-line">
+                <span>Client pays</span>
+                <strong id="preview-gross">£1,883.83 (GBP)</strong>
+              </div>
+              <div class="breakdown-line">
+                <span>Mid-market FX lock</span>
+                <strong id="preview-fx">1 GBP = 1.2740 USD (0% markup)</strong>
+              </div>
+              <div class="breakdown-line">
+                <span>PulsePay flat fee (1.5%)</span>
+                <strong id="preview-fee">-$36.00</strong>
+              </div>
+              <div class="breakdown-line breakdown-total">
+                <span>Net payout to you</span>
+                <strong class="text-steel" id="preview-net">$2,364.00</strong>
+              </div>
+            </div>
+
+            <div class="preview-meta-note mono-micro text-mist" id="preview-reminder-note">
+              Autopilot reminders active · Settlement: &lt; 10 min via USDC
+            </div>
+
+            <div class="preview-btn-stack">
+              <button type="button" class="btn btn-primary btn-full" id="launch-checkout-from-builder">
+                Preview Client Two-Tap Checkout →
+              </button>
+              <div class="preview-export-row">
+                <button type="button" class="btn-outline-light" id="builder-pdf-btn">PDF Invoice</button>
+                <button type="button" class="btn-outline-light" id="builder-csv-btn">CSV Tax Ledger</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="saved-links-panel" id="saved-links-panel" hidden>
+            <span class="mono-micro text-mist">RECENT SESSION LINKS</span>
+            <ul class="saved-links-list" id="saved-links-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL 2: ZERO-SIGNUP TWO-TAP CLIENT CHECKOUT SIMULATOR -->
+  <div class="modal-backdrop" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-dialog modal-checkout">
+      <div class="modal-header">
+        <div class="checkout-header-brand">
+          <span class="wordmark wordmark-sm">pulsepay</span>
+          <span class="mono-micro text-steel">HOSTED CHECKOUT · NO CLIENT SIGNUP</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close checkout preview">✕</button>
+      </div>
+
+      <div class="modal-body checkout-body" aria-live="polite">
+        <div class="checkout-summary-card">
+          <div class="checkout-top-row">
+            <div>
+              <span class="mono-micro text-mist" id="checkout-invoice-id">INVOICE #PP-2048</span>
+              <h2 id="checkout-modal-title" class="checkout-payee">Northbridge Studio</h2>
+              <p class="checkout-url-sub mono-micro text-steel" id="checkout-link-display">pay.pulsepay.io/northbridge</p>
+            </div>
+            <div class="checkout-amount-col">
+              <span class="mono-micro text-mist">AMOUNT DUE</span>
+              <strong class="checkout-total" id="checkout-amount-due">£1,883.83</strong>
+              <span class="mono-micro text-steel" id="checkout-fx-lock">FX Locked: $2,400.00 USD</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="checkout-payment-stage">
+          <p class="mono-micro text-mist checkout-section-label">SELECT PAYMENT METHOD (TAP 1 OF 2)</p>
+          <div class="pay-method-grid" role="group" aria-label="Client payment methods">
+            <button type="button" class="pay-method-btn is-active" data-pay-method="Apple Pay">Apple Pay</button>
+            <button type="button" class="pay-method-btn" data-pay-method="Visa / Mastercard">Card</button>
+            <button type="button" class="pay-method-btn" data-pay-method="ACH / SEPA">ACH / SEPA</button>
+            <button type="button" class="pay-method-btn" data-pay-method="USDC">USDC</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full btn-tap-pay" id="confirm-checkout-pay">
+            Tap 2: Pay £1,883.83 with Apple Pay
+          </button>
+          <p class="checkout-trust-note mono-micro text-mist">
+            Zero client account required · 3D Secure 2 &amp; PCI-DSS Level 1 encrypted
+          </p>
+        </div>
+
+        <div id="checkout-settled-stage" class="checkout-settled" hidden>
+          <div class="settled-badge">✓ SETTLED IN 4M 12S</div>
+          <h3 class="settled-title">Payment complete</h3>
+          <p class="settled-copy" id="checkout-settled-copy">
+            Paid via Apple Pay. Funds settled directly to the recipient's Local Bank / USDC rail with a flat 1.5% fee.
+          </p>
+          <div class="preview-export-row">
+            <button type="button" class="btn-outline-light" id="checkout-receipt-btn">View PDF Receipt</button>
+            <button type="button" class="btn-outline-light" id="checkout-reset-btn">Test Another Method</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL 3: LEGAL, SECURITY & PRINTABLE PDF INVOICE VIEW -->
+  <div class="modal-backdrop" id="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-dialog modal-info">
+      <div class="modal-header">
+        <div>
+          <span class="mono-micro text-steel" id="info-modal-eyebrow">COMPLIANCE</span>
+          <h2 id="info-modal-title" class="modal-title">Details</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
