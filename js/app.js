@@ -654,6 +654,49 @@
     }
   };
 
+  const buildShareableUrl = (invoice) => {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const params = new URLSearchParams({
+      pay: invoice.slug,
+      id: invoice.id,
+      studio: invoice.studio,
+      client: invoice.client,
+      domain: invoice.domain,
+      amount: String(invoice.amountUSD),
+      currency: invoice.currency,
+      rail: invoice.rail,
+      due: invoice.dueDate
+    });
+    return `${base}?${params.toString()}`;
+  };
+
+  const copyInvoiceLink = async (invoice) => {
+    const shareUrl = buildShareableUrl(invoice);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(`Copied working link for ${invoice.domain}/${invoice.slug} — paste in any tab to test`);
+    } catch {
+      showToast(`Interactive URL ready: ${shareUrl}`);
+    }
+  };
+
+  const getCurrentBuilderInvoice = () => {
+    const slug = sanitizeSlug(builderSlugInput?.value);
+    const domain = builderPlan === 'studio' ? 'pay.yourstudio.com' : 'pay.pulsepay.io';
+    return {
+      id: state.activeInvoice.id || 'PP-2055',
+      studio: (builderStudioInput?.value || 'Northbridge Studio').trim(),
+      client: (builderClientInput?.value || 'Atelier Berlin').trim(),
+      slug,
+      domain,
+      amountUSD: Math.max(10, Number(builderAmountInput?.value) || 2400),
+      currency: builderCurrencySelect?.value || 'GBP',
+      rail: builderRailSelect?.value || 'USDC Wallet (< 10 min)',
+      dueDate: builderDueInput?.value || '2026-12-21',
+      reminders: Boolean(builderRemindersCheck?.checked)
+    };
+  };
+
   const renderSavedLinks = () => {
     const items = getSavedLinks();
     if (!savedLinksPanel || !savedLinksList) return;
@@ -667,8 +710,11 @@
       .map(
         (item, idx) => `
         <li class="saved-link-item">
-          <span>${item.domain}/${item.slug} · ${formatCurrency(item.amountUSD)}</span>
-          <button type="button" class="btn-copy" data-load-saved="${idx}">Open</button>
+          <span>${escapeHtml(item.domain)}/${escapeHtml(item.slug)} · ${formatCurrency(item.amountUSD)}</span>
+          <span class="saved-link-actions">
+            <button type="button" class="btn-copy-ghost" data-copy-saved="${idx}">Copy</button>
+            <button type="button" class="btn-copy" data-load-saved="${idx}">Open</button>
+          </span>
         </li>
       `
       )
@@ -682,6 +728,14 @@
           state.activeInvoice = chosen;
           openCheckoutSimulator(chosen);
         }
+      });
+    });
+
+    savedLinksList.querySelectorAll('[data-copy-saved]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.copySaved);
+        const chosen = items[idx];
+        if (chosen) copyInvoiceLink(chosen);
       });
     });
   };
@@ -821,14 +875,18 @@
 
   const copyBtn = document.getElementById('copy-generated-url');
   if (copyBtn && previewGeneratedUrl) {
-    copyBtn.addEventListener('click', async () => {
-      const url = `https://${previewGeneratedUrl.textContent}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast(`Copied ${url}`);
-      } catch {
-        showToast(`Link ready: ${url}`);
-      }
+    copyBtn.addEventListener('click', () => {
+      const inv = getCurrentBuilderInvoice();
+      state.activeInvoice = inv;
+      copyInvoiceLink(inv);
+    });
+  }
+
+  if (previewGeneratedUrl) {
+    previewGeneratedUrl.addEventListener('click', () => {
+      const inv = getCurrentBuilderInvoice();
+      state.activeInvoice = inv;
+      openCheckoutSimulator(inv);
     });
   }
 
@@ -929,20 +987,7 @@
   });
 
   document.getElementById('launch-checkout-from-builder')?.addEventListener('click', () => {
-    const slug = sanitizeSlug(builderSlugInput?.value);
-    const domain = builderPlan === 'studio' ? 'pay.yourstudio.com' : 'pay.pulsepay.io';
-    const previewInv = {
-      id: state.activeInvoice.id || 'PP-2055',
-      studio: (builderStudioInput?.value || 'Northbridge Studio').trim(),
-      client: (builderClientInput?.value || 'Atelier Berlin').trim(),
-      slug,
-      domain,
-      amountUSD: Math.max(10, Number(builderAmountInput?.value) || 2400),
-      currency: builderCurrencySelect?.value || 'GBP',
-      rail: builderRailSelect?.value || 'USDC Wallet (< 10 min)',
-      dueDate: builderDueInput?.value || '2026-12-21',
-      reminders: Boolean(builderRemindersCheck?.checked)
-    };
+    const previewInv = getCurrentBuilderInvoice();
     state.activeInvoice = previewInv;
     openCheckoutSimulator(previewInv);
   });
@@ -1051,4 +1096,27 @@
       openModal(infoModal);
     });
   });
+
+  /* ========================================================================
+     10. Deep-Link Handler (?pay=<slug>) for Copied Payment Links
+     ======================================================================== */
+  const urlParams = new URLSearchParams(window.location.search);
+  const paySlug = urlParams.get('pay');
+  if (paySlug) {
+    const savedMatch = getSavedLinks().find((item) => item.slug === paySlug);
+    const deepLinkedInvoice = {
+      id: urlParams.get('id') || savedMatch?.id || 'PP-2055',
+      studio: urlParams.get('studio') || savedMatch?.studio || 'Northbridge Studio',
+      client: urlParams.get('client') || savedMatch?.client || 'Client',
+      slug: sanitizeSlug(paySlug),
+      domain: urlParams.get('domain') || savedMatch?.domain || 'pay.pulsepay.io',
+      amountUSD: Math.max(10, Number(urlParams.get('amount')) || savedMatch?.amountUSD || 2400),
+      currency: FX_RATES[urlParams.get('currency')] ? urlParams.get('currency') : savedMatch?.currency || 'GBP',
+      rail: urlParams.get('rail') || savedMatch?.rail || 'USDC Wallet (< 10 min)',
+      dueDate: urlParams.get('due') || savedMatch?.dueDate || '2026-12-21',
+      reminders: true
+    };
+    state.activeInvoice = deepLinkedInvoice;
+    openCheckoutSimulator(deepLinkedInvoice);
+  }
 })();

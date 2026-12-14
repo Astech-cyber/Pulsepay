@@ -131,6 +131,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--steel-blue);
   outline-offset: 2px;
@@ -2203,6 +2207,45 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.preview-url-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.45);
+  text-underline-offset: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-url-btn:hover {
+  color: var(--pure-white);
+}
+
+.saved-link-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-copy-ghost {
+  background: transparent;
+  color: var(--steel-blue);
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.btn-copy-ghost:hover {
+  border-color: var(--cobalt);
+  color: var(--pure-white);
 }
 
 .btn-copy {
