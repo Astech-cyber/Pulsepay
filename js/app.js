@@ -84,18 +84,67 @@
   /* ========================================================================
      Utilities
      ======================================================================== */
-  const escapeHtml = (str) =>
-    String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+  const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+
+  const ALLOWED_DOMAINS = new Set(['pay.pulsepay.io', 'pay.yourstudio.com']);
+  const ALLOWED_RAILS = new Set([
+    'Local Bank (1 business day)',
+    'USDC Wallet (< 10 min)',
+    'Local Bank / USDC'
+  ]);
+
+  const sanitizeSlug = (str) =>
+    String(str || 'client-invoice')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 48) || 'client-invoice';
+
+  const sanitizeText = (str, fallback, maxLen = 64) => {
+    const cleaned = String(str ?? '')
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .trim()
+      .slice(0, maxLen);
+    return cleaned || fallback;
+  };
+
+  const sanitizeInvoice = (raw = {}) => {
+    const rawId = String(raw.id || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
+    const id = /^PP-[A-Z0-9]{2,12}$/.test(rawId) ? rawId : 'PP-2055';
+    const rawAmt = Number(raw.amountUSD);
+    const amountUSD = Number.isFinite(rawAmt) ? Math.min(100000, Math.max(10, rawAmt)) : 2400;
+    const currency = hasOwn(FX_RATES, raw.currency) ? raw.currency : 'GBP';
+    const domain = ALLOWED_DOMAINS.has(raw.domain) ? raw.domain : 'pay.pulsepay.io';
+    const rail = ALLOWED_RAILS.has(raw.rail) ? raw.rail : 'USDC Wallet (< 10 min)';
+    const dueDate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.dueDate || ''))
+      ? String(raw.dueDate)
+      : '2026-12-21';
+
+    return {
+      id,
+      studio: sanitizeText(raw.studio, 'Northbridge Studio', 64),
+      client: sanitizeText(raw.client, 'Atelier Berlin', 64),
+      slug: sanitizeSlug(raw.slug),
+      domain,
+      amountUSD,
+      currency,
+      rail,
+      dueDate,
+      reminders: Boolean(raw.reminders)
+    };
+  };
+
+  const sanitizeCsvCell = (cell) => {
+    const str = String(cell ?? '').replace(/\r?\n/g, ' ');
+    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
 
   const formatCurrency = (val, currency = 'USD') => {
     const symbols = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
-    const sym = symbols[currency] || '$';
-    return `${sym}${Number(val).toLocaleString('en-US', {
+    const sym = hasOwn(symbols, currency) ? symbols[currency] : '$';
+    const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+    return `${sym}${num.toLocaleString('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     })}`;
@@ -523,7 +572,7 @@
     btn.addEventListener('click', () => {
       const key = btn.dataset.fxPair;
       document.querySelectorAll('[data-fx-pair]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (fxReadout && FEATURE_FX_PAIRS[key]) {
+      if (fxReadout && key && hasOwn(FEATURE_FX_PAIRS, key)) {
         fxReadout.textContent = FEATURE_FX_PAIRS[key];
       }
     });
@@ -535,7 +584,7 @@
     btn.addEventListener('click', () => {
       const stage = btn.dataset.reminder;
       document.querySelectorAll('[data-reminder]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (reminderSampleText && REMINDER_MESSAGES[stage]) {
+      if (reminderSampleText && stage && hasOwn(REMINDER_MESSAGES, stage)) {
         reminderSampleText.textContent = REMINDER_MESSAGES[stage];
       }
     });
@@ -640,15 +689,11 @@
     builderDueInput.value = due.toISOString().split('T')[0];
   }
 
-  const sanitizeSlug = (str) =>
-    (str || 'client-invoice')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'client-invoice';
-
   const getSavedLinks = () => {
     try {
-      return JSON.parse(localStorage.getItem('pulsepay_demo_links') || '[]');
+      const parsed = JSON.parse(localStorage.getItem('pulsepay_demo_links') || '[]');
+      if (!Array.isArray(parsed)) return [];
+      return parsed.slice(0, 5).map((item) => sanitizeInvoice(item));
     } catch {
       return [];
     }
@@ -683,18 +728,18 @@
   const getCurrentBuilderInvoice = () => {
     const slug = sanitizeSlug(builderSlugInput?.value);
     const domain = builderPlan === 'studio' ? 'pay.yourstudio.com' : 'pay.pulsepay.io';
-    return {
+    return sanitizeInvoice({
       id: state.activeInvoice.id || 'PP-2055',
-      studio: (builderStudioInput?.value || 'Northbridge Studio').trim(),
-      client: (builderClientInput?.value || 'Atelier Berlin').trim(),
+      studio: builderStudioInput?.value,
+      client: builderClientInput?.value,
       slug,
       domain,
-      amountUSD: Math.max(10, Number(builderAmountInput?.value) || 2400),
-      currency: builderCurrencySelect?.value || 'GBP',
-      rail: builderRailSelect?.value || 'USDC Wallet (< 10 min)',
-      dueDate: builderDueInput?.value || '2026-12-21',
+      amountUSD: builderAmountInput?.value,
+      currency: builderCurrencySelect?.value,
+      rail: builderRailSelect?.value,
+      dueDate: builderDueInput?.value,
       reminders: Boolean(builderRemindersCheck?.checked)
-    };
+    });
   };
 
   const renderSavedLinks = () => {
@@ -702,48 +747,51 @@
     if (!savedLinksPanel || !savedLinksList) return;
     if (!items.length) {
       savedLinksPanel.hidden = true;
+      savedLinksList.replaceChildren();
       return;
     }
     savedLinksPanel.hidden = false;
-    savedLinksList.innerHTML = items
-      .slice(0, 3)
-      .map(
-        (item, idx) => `
-        <li class="saved-link-item">
-          <span>${escapeHtml(item.domain)}/${escapeHtml(item.slug)} · ${formatCurrency(item.amountUSD)}</span>
-          <span class="saved-link-actions">
-            <button type="button" class="btn-copy-ghost" data-copy-saved="${idx}">Copy</button>
-            <button type="button" class="btn-copy" data-load-saved="${idx}">Open</button>
-          </span>
-        </li>
-      `
-      )
-      .join('');
+    const fragment = document.createDocumentFragment();
 
-    savedLinksList.querySelectorAll('[data-load-saved]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.loadSaved);
-        const chosen = items[idx];
-        if (chosen) {
-          state.activeInvoice = chosen;
-          openCheckoutSimulator(chosen);
-        }
+    items.slice(0, 3).forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'saved-link-item';
+
+      const label = document.createElement('span');
+      label.textContent = `${item.domain}/${item.slug} · ${formatCurrency(item.amountUSD)}`;
+
+      const actions = document.createElement('span');
+      actions.className = 'saved-link-actions';
+
+      const copySavedBtn = document.createElement('button');
+      copySavedBtn.type = 'button';
+      copySavedBtn.className = 'btn-copy-ghost';
+      copySavedBtn.textContent = 'Copy';
+      copySavedBtn.addEventListener('click', () => copyInvoiceLink(item));
+
+      const openSavedBtn = document.createElement('button');
+      openSavedBtn.type = 'button';
+      openSavedBtn.className = 'btn-copy';
+      openSavedBtn.textContent = 'Open';
+      openSavedBtn.addEventListener('click', () => {
+        state.activeInvoice = item;
+        openCheckoutSimulator(item);
       });
+
+      actions.append(copySavedBtn, openSavedBtn);
+      li.append(label, actions);
+      fragment.appendChild(li);
     });
 
-    savedLinksList.querySelectorAll('[data-copy-saved]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.copySaved);
-        const chosen = items[idx];
-        if (chosen) copyInvoiceLink(chosen);
-      });
-    });
+    savedLinksList.replaceChildren(fragment);
   };
 
   const updateBuilderPreview = () => {
-    const amountUSD = Math.max(10, Number(builderAmountInput?.value) || 2400);
-    const currency = builderCurrencySelect?.value || 'GBP';
-    const fx = FX_RATES[currency] || FX_RATES.USD;
+    const rawAmt = Number(builderAmountInput?.value);
+    const amountUSD = Number.isFinite(rawAmt) ? Math.min(100000, Math.max(10, rawAmt)) : 2400;
+    const rawCurrency = builderCurrencySelect?.value || 'GBP';
+    const currency = hasOwn(FX_RATES, rawCurrency) ? rawCurrency : 'GBP';
+    const fx = FX_RATES[currency];
     const clientLocalAmount = amountUSD / fx.rateToUSD;
     const feeUSD = amountUSD * 0.015;
     const netUSD = amountUSD - feeUSD;
@@ -844,20 +892,11 @@
   if (builderForm) {
     builderForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const slug = sanitizeSlug(builderSlugInput?.value);
-      const domain = builderPlan === 'studio' ? 'pay.yourstudio.com' : 'pay.pulsepay.io';
-      const newInvoice = {
-        id: `PP-${Math.floor(2050 + Math.random() * 7900)}`,
-        studio: (builderStudioInput?.value || 'Northbridge Studio').trim(),
-        client: (builderClientInput?.value || 'Atelier Berlin').trim(),
-        slug,
-        domain,
-        amountUSD: Math.max(10, Number(builderAmountInput?.value) || 2400),
-        currency: builderCurrencySelect?.value || 'GBP',
-        rail: builderRailSelect?.value || 'USDC Wallet (< 10 min)',
-        dueDate: builderDueInput?.value || '2026-12-21',
-        reminders: Boolean(builderRemindersCheck?.checked)
-      };
+      const current = getCurrentBuilderInvoice();
+      const newInvoice = sanitizeInvoice({
+        ...current,
+        id: `PP-${Math.floor(2050 + Math.random() * 7900)}`
+      });
       state.activeInvoice = newInvoice;
       if (previewStatusBadge) previewStatusBadge.textContent = 'LIVE LINK GENERATED · READY TO SHARE';
 
@@ -869,7 +908,7 @@
         // Ignore storage quota errors in private browsing
       }
       renderSavedLinks();
-      showToast(`Created ${domain}/${slug}`);
+      showToast(`Created ${newInvoice.domain}/${newInvoice.slug}`);
     });
   }
 
@@ -906,26 +945,29 @@
 
   let selectedPayMethod = 'Apple Pay';
   let currentCheckoutInvoice = state.activeInvoice;
+  let checkoutTimer = null;
 
   const updateCheckoutPayBtn = () => {
     if (!confirmCheckoutBtn || !currentCheckoutInvoice) return;
-    const fx = FX_RATES[currentCheckoutInvoice.currency] || FX_RATES.USD;
+    const currency = hasOwn(FX_RATES, currentCheckoutInvoice.currency) ? currentCheckoutInvoice.currency : 'USD';
+    const fx = FX_RATES[currency];
     const localAmt = currentCheckoutInvoice.amountUSD / fx.rateToUSD;
-    confirmCheckoutBtn.textContent = `Tap 2: Pay ${formatCurrency(localAmt, currentCheckoutInvoice.currency)} with ${selectedPayMethod}`;
+    confirmCheckoutBtn.textContent = `Tap 2: Pay ${formatCurrency(localAmt, currency)} with ${selectedPayMethod}`;
     confirmCheckoutBtn.disabled = false;
   };
 
   const openCheckoutSimulator = (invoice) => {
-    currentCheckoutInvoice = invoice;
-    const fx = FX_RATES[invoice.currency] || FX_RATES.USD;
-    const localAmt = invoice.amountUSD / fx.rateToUSD;
+    clearTimeout(checkoutTimer);
+    currentCheckoutInvoice = sanitizeInvoice(invoice);
+    const fx = FX_RATES[currentCheckoutInvoice.currency];
+    const localAmt = currentCheckoutInvoice.amountUSD / fx.rateToUSD;
 
-    if (checkoutInvoiceId) checkoutInvoiceId.textContent = `INVOICE #${invoice.id}`;
-    if (checkoutModalTitle) checkoutModalTitle.textContent = invoice.studio;
-    if (checkoutLinkDisplay) checkoutLinkDisplay.textContent = `${invoice.domain}/${invoice.slug}`;
-    if (checkoutAmountDue) checkoutAmountDue.textContent = formatCurrency(localAmt, invoice.currency);
+    if (checkoutInvoiceId) checkoutInvoiceId.textContent = `INVOICE #${currentCheckoutInvoice.id}`;
+    if (checkoutModalTitle) checkoutModalTitle.textContent = currentCheckoutInvoice.studio;
+    if (checkoutLinkDisplay) checkoutLinkDisplay.textContent = `${currentCheckoutInvoice.domain}/${currentCheckoutInvoice.slug}`;
+    if (checkoutAmountDue) checkoutAmountDue.textContent = formatCurrency(localAmt, currentCheckoutInvoice.currency);
     if (checkoutFxLock) {
-      checkoutFxLock.textContent = `FX Locked (${fx.label}): ${formatCurrency(invoice.amountUSD)} USD`;
+      checkoutFxLock.textContent = `FX Locked (${fx.label}): ${formatCurrency(currentCheckoutInvoice.amountUSD)} USD`;
     }
     if (checkoutPaymentStage) checkoutPaymentStage.hidden = false;
     if (checkoutSettledStage) checkoutSettledStage.hidden = true;
@@ -943,9 +985,10 @@
 
   if (confirmCheckoutBtn) {
     confirmCheckoutBtn.addEventListener('click', () => {
+      clearTimeout(checkoutTimer);
       confirmCheckoutBtn.disabled = true;
       confirmCheckoutBtn.textContent = `Verifying ${selectedPayMethod} (3DS2 & FX Lock)...`;
-      setTimeout(() => {
+      checkoutTimer = setTimeout(() => {
         if (checkoutPaymentStage) checkoutPaymentStage.hidden = true;
         if (checkoutSettledStage) checkoutSettledStage.hidden = false;
         const speedNote = selectedPayMethod === 'ACH / SEPA' ? 'within 1 business day' : 'in under 10 minutes (4m 12s)';
@@ -961,6 +1004,7 @@
   const checkoutResetBtn = document.getElementById('checkout-reset-btn');
   if (checkoutResetBtn) {
     checkoutResetBtn.addEventListener('click', () => {
+      clearTimeout(checkoutTimer);
       if (checkoutPaymentStage) checkoutPaymentStage.hidden = false;
       if (checkoutSettledStage) checkoutSettledStage.hidden = true;
       updateCheckoutPayBtn();
@@ -1012,53 +1056,93 @@
   const infoModalTitle = document.getElementById('info-modal-title');
   const infoModalBody = document.getElementById('info-modal-body');
 
-  const openReceiptPreview = (invoice) => {
+  const openReceiptPreview = (rawInvoice) => {
+    const invoice = sanitizeInvoice(rawInvoice);
     const fee = invoice.amountUSD * 0.015;
     const net = invoice.amountUSD - fee;
-    const safeId = escapeHtml(invoice.id);
-    const safeDomain = escapeHtml(invoice.domain);
-    const safeSlug = escapeHtml(invoice.slug);
-    const safeStudio = escapeHtml(invoice.studio);
-    const safeClient = escapeHtml(invoice.client);
-    const safeDue = escapeHtml(invoice.dueDate);
-    const safeRail = escapeHtml(invoice.rail);
 
     if (infoModalEyebrow) infoModalEyebrow.textContent = `AUDIT-READY RECEIPT · #${invoice.id}`;
     if (infoModalTitle) infoModalTitle.textContent = 'Compliant PDF Invoice Preview';
     if (infoModalBody) {
-      infoModalBody.innerHTML = `
-        <div class="receipt-paper">
-          <div class="receipt-head">
-            <div>
-              <strong style="font-size:20px;font-family:var(--font-display)">pulsepay</strong>
-              <div style="font-size:12px;color:#475569">Receipt #${safeId} · ${safeDomain}/${safeSlug}</div>
-            </div>
-            <span style="background:#2563EB;color:#fff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700">SETTLED</span>
-          </div>
-          <div style="font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div><strong>Recipient:</strong> ${safeStudio}</div>
-            <div><strong>Client:</strong> ${safeClient}</div>
-            <div><strong>Due Date:</strong> ${safeDue}</div>
-          </div>
-          <table class="receipt-table">
-            <tr><td>Gross Invoice Amount (USD)</td><td>${formatCurrency(invoice.amountUSD)}</td></tr>
-            <tr><td>FX Conversion Markup</td><td>$0.00 (0% Mid-Market)</td></tr>
-            <tr><td>PulsePay Flat Fee (1.5%)</td><td>-${formatCurrency(fee)}</td></tr>
-            <tr><td><strong>Net Settlement (${safeRail})</strong></td><td><strong>${formatCurrency(net)}</strong></td></tr>
-          </table>
-          <div class="receipt-print-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
-            <button type="button" class="btn btn-primary" id="print-receipt-btn">Print / Save PDF</button>
-          </div>
-        </div>
-      `;
-      document.getElementById('print-receipt-btn')?.addEventListener('click', () => {
-        window.print();
+      const paper = document.createElement('div');
+      paper.className = 'receipt-paper';
+
+      const head = document.createElement('div');
+      head.className = 'receipt-head';
+
+      const brandWrap = document.createElement('div');
+      const brand = document.createElement('strong');
+      brand.className = 'receipt-brand';
+      brand.textContent = 'pulsepay';
+      const sub = document.createElement('div');
+      sub.className = 'receipt-sub';
+      sub.textContent = `Receipt #${invoice.id} · ${invoice.domain}/${invoice.slug}`;
+      brandWrap.append(brand, sub);
+
+      const badge = document.createElement('span');
+      badge.className = 'receipt-badge';
+      badge.textContent = 'SETTLED';
+      head.append(brandWrap, badge);
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'receipt-meta-row';
+      [
+        ['Recipient: ', invoice.studio],
+        ['Client: ', invoice.client],
+        ['Due Date: ', invoice.dueDate]
+      ].forEach(([label, val]) => {
+        const div = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = label;
+        div.append(strong, document.createTextNode(val));
+        metaRow.appendChild(div);
       });
+
+      const table = document.createElement('table');
+      table.className = 'receipt-table';
+      const rows = [
+        ['Gross Invoice Amount (USD)', formatCurrency(invoice.amountUSD), false],
+        ['FX Conversion Markup', '$0.00 (0% Mid-Market)', false],
+        ['PulsePay Flat Fee (1.5%)', `-${formatCurrency(fee)}`, false],
+        [`Net Settlement (${invoice.rail})`, formatCurrency(net), true]
+      ];
+      rows.forEach(([label, val, isBold]) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        const td2 = document.createElement('td');
+        if (isBold) {
+          const s1 = document.createElement('strong');
+          s1.textContent = label;
+          const s2 = document.createElement('strong');
+          s2.textContent = val;
+          td1.appendChild(s1);
+          td2.appendChild(s2);
+        } else {
+          td1.textContent = label;
+          td2.textContent = val;
+        }
+        tr.append(td1, td2);
+        table.appendChild(tr);
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'receipt-print-actions';
+      const printBtn = document.createElement('button');
+      printBtn.type = 'button';
+      printBtn.className = 'btn btn-primary';
+      printBtn.id = 'print-receipt-btn';
+      printBtn.textContent = 'Print / Save PDF';
+      printBtn.addEventListener('click', () => window.print());
+      actions.appendChild(printBtn);
+
+      paper.append(head, metaRow, table, actions);
+      infoModalBody.replaceChildren(paper);
     }
     openModal(infoModal);
   };
 
-  const downloadCsvLedger = (invoice) => {
+  const downloadCsvLedger = (rawInvoice) => {
+    const invoice = sanitizeInvoice(rawInvoice);
     const fee = (invoice.amountUSD * 0.015).toFixed(2);
     const net = (invoice.amountUSD * 0.985).toFixed(2);
     const rows = [
@@ -1066,12 +1150,12 @@
       [invoice.id, invoice.studio, invoice.client, `https://${invoice.domain}/${invoice.slug}`, invoice.currency, invoice.amountUSD.toFixed(2), fee, net, invoice.rail, 'Settled'],
       ['PP-2047', invoice.studio, 'Kestrel Labs Berlin', 'https://pay.pulsepay.io/kestrel', 'EUR', '1850.00', '27.75', '1822.25', 'Local Bank (SEPA)', 'Settled']
     ];
-    const csv = rows.map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = rows.map((r) => r.map(sanitizeCsvCell).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `pulsepay-tax-ledger-${invoice.id.toLowerCase()}.csv`;
+    a.download = `pulsepay-tax-ledger-${invoice.id.toLowerCase().replace(/[^a-z0-9-]/g, '')}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1088,8 +1172,8 @@
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.openLegal;
+      if (!key || !hasOwn(LEGAL_CONTENT, key)) return;
       const entry = LEGAL_CONTENT[key];
-      if (!entry) return;
       if (infoModalEyebrow) infoModalEyebrow.textContent = entry.eyebrow;
       if (infoModalTitle) infoModalTitle.textContent = entry.title;
       if (infoModalBody) infoModalBody.innerHTML = entry.html;
@@ -1103,19 +1187,20 @@
   const urlParams = new URLSearchParams(window.location.search);
   const paySlug = urlParams.get('pay');
   if (paySlug) {
-    const savedMatch = getSavedLinks().find((item) => item.slug === paySlug);
-    const deepLinkedInvoice = {
+    const cleanSlug = sanitizeSlug(paySlug);
+    const savedMatch = getSavedLinks().find((item) => item.slug === cleanSlug);
+    const deepLinkedInvoice = sanitizeInvoice({
       id: urlParams.get('id') || savedMatch?.id || 'PP-2055',
       studio: urlParams.get('studio') || savedMatch?.studio || 'Northbridge Studio',
       client: urlParams.get('client') || savedMatch?.client || 'Client',
-      slug: sanitizeSlug(paySlug),
+      slug: cleanSlug,
       domain: urlParams.get('domain') || savedMatch?.domain || 'pay.pulsepay.io',
-      amountUSD: Math.max(10, Number(urlParams.get('amount')) || savedMatch?.amountUSD || 2400),
-      currency: FX_RATES[urlParams.get('currency')] ? urlParams.get('currency') : savedMatch?.currency || 'GBP',
+      amountUSD: urlParams.get('amount') || savedMatch?.amountUSD || 2400,
+      currency: urlParams.get('currency') || savedMatch?.currency || 'GBP',
       rail: urlParams.get('rail') || savedMatch?.rail || 'USDC Wallet (< 10 min)',
       dueDate: urlParams.get('due') || savedMatch?.dueDate || '2026-12-21',
       reminders: true
-    };
+    });
     state.activeInvoice = deepLinkedInvoice;
     openCheckoutSimulator(deepLinkedInvoice);
   }

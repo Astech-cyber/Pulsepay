@@ -2502,6 +2502,44 @@ button {
   font-weight: 700;
 }
 
+.receipt-brand {
+  display: block;
+  font-size: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: lowercase;
+}
+
+.receipt-sub {
+  font-size: 12px;
+  color: #475569;
+}
+
+.receipt-badge {
+  background: var(--cobalt);
+  color: var(--pure-white);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.receipt-meta-row {
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.receipt-print-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
 /* Toast */
 .toast {
   position: fixed;
